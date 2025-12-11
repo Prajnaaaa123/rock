@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - 2 Player</title>
+</head>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background:url('rockk.webp')center/cover no-repeat;
+        backdrop-filter: blur(5px);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container{
+        background: rgb(237, 248, 185);
+        padding: 25px;
+        width: 350px;
+        border-radius: 30px;
+        box-shadow: 0px 5px 10px rgb(230, 235, 75);
+        text-align: center;
+    }
+
+    h1{
+        border: 2px solid black;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    input{
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        width: 70%;
+        margin-top: 10px;
+    }
+
+    button{
+        padding: 10px 20px;
+        background: black;
+        color: bisque;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    button:hover{
+        background: lightsalmon;
+    }
+
+    #result{
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
+
+<body>
+
+<div class="container">
+    <h1>Rock Paper Scissors</h1>
+
+    <input id="p1" placeholder="Player 1: rock / paper / scissors">
+    <input id="p2" placeholder="Player 2: rock / paper / scissors">
+
+    <button onclick="playGame()">PLAY</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function playGame(){
+        let p1 = document.getElementById("p1").value.toLowerCase();
+        let p2 = document.getElementById("p2").value.toLowerCase();
+
+        // validation
+        let valid = ["rock", "paper", "scissors"];
+
+        if(!valid.includes(p1) || !valid.includes(p2)){
+            document.getElementById("result").innerHTML = "Both players must enter rock, paper, or scissors!";
+            return;
+        }
+
+        let result = "";
+
+        if(p1 === p2){
+            result = "DRAW! Both chose " + p1;
+        }
+        else if(
+            (p1 === "rock" && p2 === "scissors") ||
+            (p1 === "paper" && p2 === "rock") ||
+            (p1 === "scissors" && p2 === "paper")
+        ){
+            result = "Player 1 WINS! 🎉 (Player 2 chose " + p2 + ")";
+        }
+        else{
+            result = "Player 2 WINS! 🎉 (Player 1 chose " + p1 + ")";
+        }
+
+        document.getElementById("result").innerHTML = result;
+
+        // clear inputs
+        document.getElementById("p1").value = "";
+        document.getElementById("p2").value = "";
+    }
+</script>
+
+</body>
+</html>
